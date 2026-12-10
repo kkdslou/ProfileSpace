@@ -1,39 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ProfileSpace — personal website builder.">
-<title>ProfileSpace</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./app.js"></script>
-</head>
-<body>
-<header class="nav">
-  <a class="brand" href="#editor"><img src="./favicon.svg" alt="" width="30" height="30">ProfileSpace</a>
-  <div class="actions"><p id="status" role="status" class="muted"></p><button id="reset" class="button secondary">Reset</button><button id="export" class="button primary">Export HTML</button></div>
-</header>
-<main id="editor" class="workspace">
-  <div class="section-head"><h1>Editor</h1></div>
-  <div class="studio">
-    <aside class="panel" aria-label="Page settings">
-      <section class="settings"><h2>Profile</h2>
-        <label>Name<input id="name" maxlength="80" placeholder="Your name"></label>
-        <label>Bio<textarea id="bio" maxlength="300" rows="3"></textarea></label>
-      </section>
-      <section class="settings"><h2>Appearance</h2>
-        <div class="appearance"><label>Theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Accent<input id="accent" type="color"></label></div>
-      </section>
-      <section class="settings"><h2>Cards</h2>
-        <div class="actions"><button id="add-text" class="button">+ Text</button><button id="add-link" class="button">+ Link</button></div>
-        <div id="blocks"></div>
-      </section>
-    </aside>
-    <section class="preview-shell" aria-label="Page preview">
-      <div class="preview-head"><h2>Preview</h2><div class="segmented"><button id="desktop" class="button" aria-pressed="true">Desktop</button><button id="mobile" class="button" aria-pressed="false">Mobile</button></div></div>
-      <div id="preview" class="preview"></div>
-    </section>
-  </div>
-</main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ProfileSpace — personal link-in-bio pages."><title>ProfileSpace</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script></head><body>
+<header class="topbar"><a href="#home" class="brand"><img src="./favicon.svg" alt="" width="30" height="30">ProfileSpace</a><nav aria-label="Main navigation"><a class="nav-link" href="#home">Home</a><a class="button primary" href="#dashboard">Dashboard</a></nav></header>
+<main id="home" class="home"><div class="hero-copy"><h1>One link.<br><span>Your entire profile.</span></h1><p>Create a personal page for your links, socials and projects.</p><a class="button primary large" href="#dashboard">Create your profile <span aria-hidden="true">↗</span></a><small>No account required for this local preview.</small></div><div class="hero-demo" id="demo"></div></main>
+<main id="dashboard" class="dashboard" hidden><aside class="sidebar"><div class="side-heading">Workspace</div><nav aria-label="Dashboard sections" class="tabs"><button class="tab" data-tab="profile" aria-selected="true">Profile</button><button class="tab" data-tab="links" aria-selected="false">Links</button><button class="tab" data-tab="appearance" aria-selected="false">Appearance</button></nav><div class="side-bottom"><a href="#home">Home</a><button id="reset" class="button subtle">Reset draft</button></div></aside><div class="main-area"><div class="workspace-head"><h1 id="section-title">Profile</h1><div class="toolbar"><span id="status" role="status"></span><button id="export" class="button primary">Export HTML</button></div></div><div class="studio"><section class="settings-panel">
+<div data-panel="profile"><h2>Identity</h2><label>Username<input id="username" maxlength="32" autocomplete="off" placeholder="username"></label><label>Display name<input id="name" maxlength="80" placeholder="Your name"></label><label>Bio<textarea id="bio" maxlength="300" rows="4"></textarea></label><label>Avatar image URL<input id="avatarUrl" type="url" placeholder="https://"></label><label class="upload-label">Upload avatar<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button id="clearAvatar" class="button subtle">Remove avatar</button></div>
+<div data-panel="links" hidden><h2>Social links</h2><div id="socials"></div><hr><h2>Cards</h2><div class="toolbar"><button id="add-link" class="button">+ Link</button><button id="add-text" class="button">+ Text</button></div><div id="blocks"></div></div>
+<div data-panel="appearance" hidden><h2>Style</h2><div class="pair"><label>Theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Accent<input id="accent" type="color"></label></div><label>Layout<select id="layout"><option value="profile">Profile</option><option value="bento">Bento</option></select></label><label>Container<select id="containerStyle"><option value="glass">Glass</option><option value="flat">Minimal</option></select></label><label>Background image URL<input id="backgroundUrl" type="url" placeholder="https://"></label><label>Upload background<input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button id="clearBackground" class="button subtle">Remove background</button><label>Glass blur <input id="blur" type="range" min="0" max="32" step="1"></label><label class="check"><input id="motion" type="checkbox"> Entrance animation</label></div>
+</section><section class="preview-shell"><div class="preview-head"><h2>Preview</h2><div class="segmented"><button id="desktop" class="button" aria-pressed="true">Desktop</button><button id="mobile" class="button" aria-pressed="false">Mobile</button></div></div><div id="preview" class="preview"></div></section></div></div></main>
 </body></html>

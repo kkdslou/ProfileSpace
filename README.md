@@ -1,25 +1,18 @@
 # ProfileSpace
 
-Free personal website builder with a responsive Bento layout.
+A free English-language link-in-bio profile builder with a dedicated dashboard, glass profiles and an optional Bento layout.
 
-## v0.1
+## Current prototype
 
-- Visual editor with editable text and link cards, size and order controls.
-- Dark/light themes, accent colors, desktop/mobile previews.
-- Browser-local drafts and standalone HTML export.
-- No accounts, backend, or hosted user profiles yet.
+- Local profile editing, username, avatar, bio and social links
+- Theme, accent, background image, blur, layout and animation controls
+- Desktop/mobile preview, local drafts and standalone HTML export
+- Optional image uploads stay in browser storage until you export
 
-## Development
+There is no backend, account system, public profile hosting, analytics or custom username reservation yet. Username is a display setting only. Exporting a profile does not publish it. Avoid placing private personal information in a public profile.
 
-Serve the project with `python3 -m http.server 8000` and open http://localhost:8000.
-No dependencies or build step are required.
+## Run locally
 
-## Deployment
+`python3 -m http.server 8000`
 
-In Settings → Pages, select GitHub Actions as the source. The workflow deploys on pushes to main and can also be run manually.
-
-Drafts are not uploaded. Exported pages become public only if you publish them separately. Avoid publishing private personal information.
-
-## Roadmap
-
-Accounts, secure storage, publishing, drag-and-drop, additional block types, themes and accessibility improvements.
+GitHub Pages deployment runs on pushes to main.
